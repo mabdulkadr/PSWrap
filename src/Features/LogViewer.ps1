@@ -13,6 +13,9 @@
 .TAGS
     LogViewer,Diagnostics,UI,Debug
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -20,7 +23,7 @@
     N/A — reads in-memory log buffer only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -39,6 +42,8 @@
     The log viewer is a self-contained XAML window rendered via XamlReader.
     It reads from the $script:LogEntries collection maintained by Logging.ps1.
 #>
+
+#Requires -Version 5.1
 
 $logViewerXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"

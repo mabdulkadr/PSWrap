@@ -14,6 +14,9 @@
 .TAGS
     Settings,Dialog,Build,Configuration,WPF
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -21,7 +24,7 @@
     N/A — UI only, modifies in-memory state
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -41,6 +44,8 @@
     - Theme-aware using DynamicResource brushes from the main window
     - Changes are only committed on OK; Cancel discards all edits
 #>
+
+#Requires -Version 5.1
 
 function Get-ScriptMetadata {
 <#

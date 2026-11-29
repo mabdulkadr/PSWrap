@@ -12,6 +12,9 @@
 .TAGS
     Settings,Persistence,JSON,Configuration
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -19,7 +22,7 @@
     N/A — writes to %APPDATA% only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -38,6 +41,8 @@
     Settings file location: %APPDATA%\PSWrap\settings.json
     Saved automatically on application close and loaded on startup.
 #>
+
+#Requires -Version 5.1
 
 function Save-UserSettings {
     <#

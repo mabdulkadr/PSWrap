@@ -13,6 +13,9 @@
 .TAGS
     About,Documentation,Help,Markdown,Renderer
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -20,7 +23,7 @@
     N/A — reads local markdown files only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -41,6 +44,8 @@
     - Uses a file content cache ($script:aboutLineCache) for performance
     - DynamicResource brushes are inherited from the main window
 #>
+
+#Requires -Version 5.1
 
 $script:aboutLineCache = @{}
 

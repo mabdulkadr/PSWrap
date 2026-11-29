@@ -1,5 +1,7 @@
-#Requires -Version 5.1
 <#
+.TITLE
+    Compiler
+
 .SYNOPSIS
     PS2EXE compilation engine for PSWrap.
 
@@ -15,11 +17,44 @@
     - UAC manifest generation for admin rights
     - Platform target (AnyCPU/x86/x64) and threading (STA/MTA) options
 
-.FUNCTIONS
+    Functions:
     Cleanup-TempFiles      - Removes temporary icon files
     ConvertTo-Icon         - Converts images (PNG/JPG/BMP/GIF) to ICO format
     Invoke-CompileExePS2EXE - Main compilation function (PS2EXE engine)
+
+.TAGS
+    Compilation,PS2EXE,EXE,CodeDOM,PowerShell
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    - File system: read .ps1 files, write .exe output and temporary icon files
+    - Admin: required only when the generated UAC manifest requests elevation
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.0.0
+
+.CHANGELOG
+    1.0.0 - Initial release
+
+.LASTUPDATE
+    2026-11-29
+
+.EXAMPLE
+    . .\src\Features\Compiler.ps1
+    Loads the PS2EXE compilation engine.
+
+.NOTES
+    - Compilation state is tracked in $script:isBusy, $script:activeRunspace,
+      $script:asyncResult and $script:asyncPowerShell.
+    - $script:dlgState holds the build options used by Invoke-CompileExePS2EXE.
 #>
+
+#Requires -Version 5.1
 
 # ── Compiler State ────────────────────────────────────────────────────
 $script:isBusy          = $false                    # Busy state flag

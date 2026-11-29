@@ -22,6 +22,9 @@
 .TAGS
     Events,UI,WPF,Click,Timers,Close
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -29,7 +32,7 @@
     N/A — UI event handlers only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -50,6 +53,8 @@
     - The async compilation polling timer runs at 350ms intervals during compilation.
     - Theme toggle uses $MoonIconData/$SunIconData SVG path data for the toggle icon.
 #>
+
+#Requires -Version 5.1
 
 $script:IsDarkMode = $false
 

@@ -13,6 +13,9 @@
 .TAGS
     Certificate,Signing,Authenticode,PKI,CA
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Administrator
 
@@ -21,7 +24,7 @@
     - Admin: required for TrustRoot (install CA to Trusted Root)
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -46,6 +49,8 @@
     - CA is valid for 1000 days, signing cert for 398 days
     - Admin rights required for TrustRoot option
 #>
+
+#Requires -Version 5.1
 
 $script:CertCaPath  = Join-Path $script:RootDir 'cert\PsWrapCert.ca.crt'
 $script:CertPfxPath = Join-Path $script:RootDir 'cert\PsWrapCert.sign.pfx'

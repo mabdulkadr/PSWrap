@@ -13,6 +13,9 @@
 .TAGS
     Logging,Diagnostics,Output,RingBuffer
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -20,7 +23,7 @@
     N/A — writes to local file system (%LOCALAPPDATA%)
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -39,6 +42,8 @@
     Log files are written to %LOCALAPPDATA%\PSWrap\Logs\PSWrap_YYYYMMDD.log.
     In-memory buffer is capped at 1000 entries (FIFO eviction).
 #>
+
+#Requires -Version 5.1
 
 if (-not $script:LogEntries) {
     $script:LogCounter    = 0

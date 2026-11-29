@@ -1,4 +1,3 @@
-#Requires -Version 5.1
 <#
 .TITLE
     PSWrap — PowerShell Script to EXE Compiler (GUI)
@@ -16,6 +15,9 @@
 .TAGS
     Compiler,PowerShell,GUI,WPF,EXE,CodeDOM
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Contributor
 
@@ -24,7 +26,7 @@
     - Admin: required for TrustRoot certificate option
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.1.0
@@ -46,6 +48,8 @@
     Repo     : https://github.com/mabdulkadr/PSWrap
     Disclaimer: This script is provided AS IS without warranty of any kind. Use it at your own risk.
 #>
+
+#Requires -Version 5.1
 
 $ErrorActionPreference = 'Continue'
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path

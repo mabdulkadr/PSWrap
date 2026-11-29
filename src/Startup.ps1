@@ -13,6 +13,9 @@
 .TAGS
     Startup,STA,Initialization,Window,Launch
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -20,7 +23,7 @@
     N/A — local process management only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -39,6 +42,8 @@
     Runs after all modules are loaded and UI elements are resolved.
     F5 key refreshes UI state. Window is shown as a modal dialog.
 #>
+
+#Requires -Version 5.1
 
 # WPF requires STA (Single-Threaded Apartment) mode. PowerShell 7+ (pwsh.exe)
 # does not support STA. If running with MTA, attempt auto-restart with -STA flag.

@@ -12,6 +12,9 @@
 .TAGS
     Environment,WPF,Assembly,Prerequisites,STA
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -19,7 +22,7 @@
     N/A — reads system information only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -38,6 +41,8 @@
     PowerShell 7+ does not support STA mode, which is required for WPF.
     The tool auto-restarts with powershell.exe -STA when needed.
 #>
+
+#Requires -Version 5.1
 
 # Load WPF core assemblies required for the GUI infrastructure.
 # PresentationFramework provides the WPF windowing/controls framework.

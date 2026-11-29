@@ -14,6 +14,9 @@
 .TAGS
     Constants,Configuration,Paths,Version
 
+.PLATFORM
+    Windows
+
 .MINROLE
     Reader
 
@@ -21,7 +24,7 @@
     N/A — reads local filesystem for path resolution only
 
 .AUTHOR
-    admin
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
@@ -42,6 +45,8 @@
     - Log files use daily-rolling naming: PSWrap_yyyyMMdd.log
     - Settings are persisted to %APPDATA%\PSWrap\settings.json
 #>
+
+#Requires -Version 5.1
 
 # ── Application Identity ──
 $script:ToolName    = 'PSWrap'
