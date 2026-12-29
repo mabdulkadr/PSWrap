@@ -6,10 +6,10 @@
 
 A WPF tool that wraps `.ps1` scripts into native Windows executables — with Authenticode signing, icon embedding, and companion bundling built in.
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#️-requirements)
-[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](#-usage)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Platform](https://img.shields.io/badge/Windows-10%2F11-0F172A?style=flat-square)](#️-requirements)
+[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=flat-square)](#-usage)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](#-license)
 
 </div>
 
@@ -75,6 +75,7 @@ This repository ships source scripts only — no prebuilt executables are commit
 
 ```powershell
 git clone https://github.com/mabdulkadr/PSWrap.git
+cd PSWrap
 ```
 
 To build a standalone executable of PSWrap itself, compile `PSWrap.ps1` with PSWrap and re-sign the result on your own machine.
@@ -84,7 +85,8 @@ To build a standalone executable of PSWrap itself, compile `PSWrap.ps1` with PSW
 Run `Run-GUI.bat` from File Explorer, or launch from PowerShell:
 
 ```powershell
-powershell.exe -STA -File ".\PSWrap.ps1"
+powershell.exe -STA `
+  -File ".\PSWrap.ps1"
 ```
 
 Or double-click `PSWrap.ps1`.
@@ -121,12 +123,29 @@ PSWrap/
 │       ├── LogViewer.ps1       # In-app log console
 │       ├── SettingsDialog.ps1  # Build configuration dialog
 │       └── AboutInfo.ps1       # About window
-├── xaml/                       # WPF layouts (MainWindow + embedded variant)
-├── cert/                       # Sample CA + signing certificates
-├── docs/                       # USER-GUIDE.md, ABOUT.md
-├── images/                     # Application icons
+├── xaml/                       # PSWrap.xaml — external XAML fallback (see note below)
+├── cert/                       # Certificate output folder (see below)
+├── docs/                       # ABOUT.md, USER-GUIDE.md (shown in the About dialog)
+├── images/                     # Screenshot.png, app-icon.png
 └── logs/                       # Daily logs: PSWrap_yyyyMMdd.log (auto-created)
 ```
+
+### How the pieces fit together
+
+- **Entry point:** `PSWrap.ps1` is a thin launcher. It dot-sources `config/AppConstants.ps1` first, then the modules under `src/`.
+- **UI loading:** at runtime the window XAML comes from a compressed copy embedded in `src/UiLoader.ps1` (preferred). `xaml/PSWrap.xaml` is the external fallback file, loaded only if the embedded copy is unavailable. Edit the XAML in `xaml/PSWrap.xaml`, then regenerate the embedded copy so both stay in sync.
+- **Constants vs settings:** `config/AppConstants.ps1` holds fixed application constants (paths, version, metadata) and is read-only at runtime. `src/Settings.ps1` holds user preferences (theme, last-used paths, build configuration) and saves them as JSON to `%APPDATA%\PSWrap\settings.json`.
+- **Certificates:** `src/Features/CertSign.ps1` generates the Root CA and code-signing certificates and writes them to the `cert\` folder (`PsWrapCert.ca.crt`, `PsWrapCert.sign.pfx`). The `.crt` committed in this repository is a sample generated earlier; generate your own chain before real use (see [Safety](#️-safety)).
+- **Docs:** `docs/ABOUT.md` and `docs/USER-GUIDE.md` are the single source for the in-app documentation — `src/Features/AboutInfo.ps1` loads and renders them in the About dialog.
+
+| Folder | Contents |
+|---|---|
+| `cert/` | `PsWrapCert.ca.crt` (sample CA certificate; the folder is also the output location for newly generated certificates) |
+| `config/` | `AppConstants.ps1` (application constants) |
+| `docs/` | `ABOUT.md` (About tab), `USER-GUIDE.md` (user guide tab) |
+| `images/` | `Screenshot.png` (README screenshot), `app-icon.png` (application icon) |
+| `src/` | Core modules and `src/Features/` feature modules |
+| `xaml/` | `PSWrap.xaml` (external fallback for the embedded UI) |
 
 ## 🛡️ Safety
 
@@ -173,10 +192,8 @@ This tool is provided as-is with no warranty of any kind. Test in a staging envi
 
 <div align="center">
 
-⭐ **If this tool saves you time, star the repo — it helps others find it.**
+⭐ **If this tool saves you time, star the repo — it helps others find it.** · [Report an Issue](https://github.com/mabdulkadr/PSWrap/issues) · [momar.tech](https://momar.tech)
 
-[Report an Issue](https://github.com/mabdulkadr/PSWrap/issues) · [momar.tech](https://momar.tech)
-
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
 </div>

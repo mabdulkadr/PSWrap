@@ -5,11 +5,11 @@
 | Field | Value |
 |---|---|
 | **Version** | 1.1.0 |
-| **Author** | admin |
+| **Author** | Mohammad Abdelkader Omar |
 | **Created** | 2026-06-17 |
 | **Updated** | 2026-08-09 |
 | **Framework** | PowerShell 5.1+ / WPF / .NET 4.x |
-| **License** | All Rights Reserved |
+| **License** | MIT License |
 
 ---
 
