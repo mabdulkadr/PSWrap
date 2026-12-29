@@ -6,10 +6,10 @@
 
 A WPF tool that wraps `.ps1` scripts into native Windows executables — with Authenticode signing, icon embedding, and companion bundling built in.
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#️-requirements)
-[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](#-usage)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Platform](https://img.shields.io/badge/Windows-10%2F11-0F172A?style=flat-square)](#️-requirements)
+[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=flat-square)](#-usage)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](#-license)
 
 </div>
 
@@ -75,6 +75,7 @@ This repository ships source scripts only — no prebuilt executables are commit
 
 ```powershell
 git clone https://github.com/mabdulkadr/PSWrap.git
+cd PSWrap
 ```
 
 To build a standalone executable of PSWrap itself, compile `PSWrap.ps1` with PSWrap and re-sign the result on your own machine.
@@ -84,7 +85,8 @@ To build a standalone executable of PSWrap itself, compile `PSWrap.ps1` with PSW
 Run `Run-GUI.bat` from File Explorer, or launch from PowerShell:
 
 ```powershell
-powershell.exe -STA -File ".\PSWrap.ps1"
+powershell.exe -STA `
+  -File ".\PSWrap.ps1"
 ```
 
 Or double-click `PSWrap.ps1`.
@@ -190,10 +192,8 @@ This tool is provided as-is with no warranty of any kind. Test in a staging envi
 
 <div align="center">
 
-⭐ **If this tool saves you time, star the repo — it helps others find it.**
+⭐ **If this tool saves you time, star the repo — it helps others find it.** · [Report an Issue](https://github.com/mabdulkadr/PSWrap/issues) · [momar.tech](https://momar.tech)
 
-[Report an Issue](https://github.com/mabdulkadr/PSWrap/issues) · [momar.tech](https://momar.tech)
-
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
 </div>
