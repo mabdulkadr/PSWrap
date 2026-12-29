@@ -121,12 +121,29 @@ PSWrap/
 │       ├── LogViewer.ps1       # In-app log console
 │       ├── SettingsDialog.ps1  # Build configuration dialog
 │       └── AboutInfo.ps1       # About window
-├── xaml/                       # WPF layouts (MainWindow + embedded variant)
-├── cert/                       # Sample CA + signing certificates
-├── docs/                       # USER-GUIDE.md, ABOUT.md
-├── images/                     # Application icons
+├── xaml/                       # PSWrap.xaml — external XAML fallback (see note below)
+├── cert/                       # Certificate output folder (see below)
+├── docs/                       # ABOUT.md, USER-GUIDE.md (shown in the About dialog)
+├── images/                     # Screenshot.png, app-icon.png
 └── logs/                       # Daily logs: PSWrap_yyyyMMdd.log (auto-created)
 ```
+
+### How the pieces fit together
+
+- **Entry point:** `PSWrap.ps1` is a thin launcher. It dot-sources `config/AppConstants.ps1` first, then the modules under `src/`.
+- **UI loading:** at runtime the window XAML comes from a compressed copy embedded in `src/UiLoader.ps1` (preferred). `xaml/PSWrap.xaml` is the external fallback file, loaded only if the embedded copy is unavailable. Edit the XAML in `xaml/PSWrap.xaml`, then regenerate the embedded copy so both stay in sync.
+- **Constants vs settings:** `config/AppConstants.ps1` holds fixed application constants (paths, version, metadata) and is read-only at runtime. `src/Settings.ps1` holds user preferences (theme, last-used paths, build configuration) and saves them as JSON to `%APPDATA%\PSWrap\settings.json`.
+- **Certificates:** `src/Features/CertSign.ps1` generates the Root CA and code-signing certificates and writes them to the `cert\` folder (`PsWrapCert.ca.crt`, `PsWrapCert.sign.pfx`). The `.crt` committed in this repository is a sample generated earlier; generate your own chain before real use (see [Safety](#️-safety)).
+- **Docs:** `docs/ABOUT.md` and `docs/USER-GUIDE.md` are the single source for the in-app documentation — `src/Features/AboutInfo.ps1` loads and renders them in the About dialog.
+
+| Folder | Contents |
+|---|---|
+| `cert/` | `PsWrapCert.ca.crt` (sample CA certificate; the folder is also the output location for newly generated certificates) |
+| `config/` | `AppConstants.ps1` (application constants) |
+| `docs/` | `ABOUT.md` (About tab), `USER-GUIDE.md` (user guide tab) |
+| `images/` | `Screenshot.png` (README screenshot), `app-icon.png` (application icon) |
+| `src/` | Core modules and `src/Features/` feature modules |
+| `xaml/` | `PSWrap.xaml` (external fallback for the embedded UI) |
 
 ## 🛡️ Safety
 
