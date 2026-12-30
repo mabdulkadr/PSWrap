@@ -9,6 +9,7 @@ A WPF tool that wraps `.ps1` scripts into native Windows executables — with Au
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
 [![Platform](https://img.shields.io/badge/Windows-10%2F11-0F172A?style=flat-square)](#️-requirements)
 [![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=flat-square)](#-usage)
+[![CI](https://github.com/mabdulkadr/PSWrap/actions/workflows/ci.yml/badge.svg)](https://github.com/mabdulkadr/PSWrap/actions)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](#-license)
 
 </div>
@@ -178,6 +179,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
 **Mohammad Abdelkader Omar**
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 Website: [momar.tech](https://momar.tech)
+
+Tool page: [PSWrap on momar.tech](https://www.momar.tech/p/ps-wrap-tool.html)
 
 ## 📄 License
 
